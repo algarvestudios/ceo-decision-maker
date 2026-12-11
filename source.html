@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEO Decision Maker</title>
+<meta name="description" content="Run your next big decision past a horse.">
+<meta name="theme-color" content="#f8f2e6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='1' y='26' font-size='27'%3E%F0%9F%90%B4%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--paper:#f8f2e6;--ink:#2d261f;--muted:#67564a;--red:#8e3022;--line:#bbad9b;--lightline:#d5c8b6;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.shell{width:min(1200px,100% - 96px);margin-inline:auto}
+.examples-title{font:700 11px/1.35 var(--mono);letter-spacing:.11em;text-transform:uppercase}
+h1,p,figure{margin:0}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:'. portrait' 'intro portrait' 'consult portrait' '. portrait';grid-template-rows:1fr auto auto 1fr;gap:17px clamp(36px,5vw,78px);margin-block:clamp(42px,10svh,112px) 36px}
+.intro{grid-area:intro}.consult{grid-area:consult}.portrait{grid-area:portrait;align-self:start;min-width:0}
+.intro h1{font:650 clamp(33px,3.65vw,53px)/1.12 system-ui,sans-serif;letter-spacing:-.045em;max-width:19ch;text-wrap:balance}
+form label{font-weight:700;display:block;margin-bottom:7px}
+.entry{display:flex;gap:8px}
+input,button{font:inherit}input{flex:1;min-width:0;border:1px solid #8e7a68;border-radius:5px;background:#fffcf6;color:var(--ink);padding:11px 12px}input::placeholder{color:#6f5d50}
+button{cursor:pointer}.ask{flex:none;border:1px solid var(--red);border-radius:5px;padding:10px 12px;background:var(--red);color:#fff9ed;font-weight:700;font-size:14px;white-space:nowrap}.ask:enabled:hover{background:#722117}.ask:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.examples{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:12px}.examples-title{color:var(--muted);letter-spacing:.05em}.example{border:1px solid var(--lightline);border-radius:20px;padding:5px 9px;font-size:12px;line-height:1.35;background:transparent;color:var(--ink)}.example:hover{background:#ebdecd;border-color:#8e7a68}
+.art{position:relative;overflow:hidden;border:1px solid var(--ink);border-radius:7px 7px 0 0;background:#e9cc9a}.art>img{display:block;width:100%;height:auto;aspect-ratio:560/386;object-fit:cover}
+figcaption{display:flex;align-items:center;min-height:74px;padding:12px 17px;border:1px solid var(--ink);border-top:0;border-radius:0 0 7px 7px;background:#fff9ed}.reaction{display:block;font:600 clamp(19px,2vw,26px)/1.26 system-ui,sans-serif;letter-spacing:-.02em}
+figcaption:has(.reaction:empty){min-height:0;padding:0;border:0}
+.portrait:has(.reaction:empty) .art{border-radius:7px}
+@media(prefers-reduced-motion:no-preference){.reaction.pop{animation:appear .22s ease-out}}
+@keyframes appear{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1020px){.shell{width:calc(100% - 56px)}.hero{column-gap:30px}.entry{flex-wrap:wrap}}
+@media(max-width:820px){.shell{width:min(600px,100% - 36px)}.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:'intro' 'portrait' 'consult';grid-template-rows:auto;gap:17px;margin-block:23px 25px}.intro h1{max-width:24ch;font-size:clamp(25px,4.6vw,35px);letter-spacing:-.035em}.art>img{max-height:360px}figcaption{min-height:60px;padding:9px 12px 11px}}
+@media(max-width:370px){.entry{display:grid}.ask{justify-self:start}}
+.credits{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 18px;border-top:1px solid var(--line);padding-top:10px;margin:0 0 18px;color:var(--muted);font-size:12px}.credits a{color:inherit;text-underline-offset:3px}.studio-credit a{color:var(--red);font-weight:650}
+</style>
+</head>
+<body>
+<div class="shell">
+<main class="hero">
+  <div class="intro">
+    <h1>CEO Decision Maker</h1>
+  </div>
+  <figure class="portrait">
+    <div class="art">
+      <img id="horse" data-mood="listening" alt="Horse: listening" width="680" height="468" src="{{WEBP_1}}">
+    </div>
+    <figcaption id="verdict" role="status" aria-atomic="true">
+      <strong class="reaction" id="reaction"></strong>
+    </figcaption>
+  </figure>
+  <div class="consult">
+    <form id="consult" autocomplete="off">
+      <label for="question">What’s the big decision?</label>
+      <div class="entry"><input id="question" type="text" maxlength="250" placeholder="Should we…?" required><button type="submit" class="ask" disabled>Consult the horse</button></div>
+    </form>
+    <div class="examples"><span class="examples-title">Try:</span><button class="example" type="button" data-question="Lobby Congress for regulatory capture?">Lobby Congress for regulatory capture?</button><button class="example" type="button" data-question="Should we try to stop open-weight models?">Stop open-weight models?</button><button class="example" type="button" data-question="Should we call for a pause on frontier-model training?">Pause frontier training?</button></div>
+  </div>
+</main>
+<footer class="credits">
+  <p class="studio-credit">Built by <a href="https://algarvestudios.dev/" target="_blank" rel="noopener noreferrer">Algarve Studios</a>. The horse is an independent consultant.</p>
+  <p>Horse footage adapted from <a href="https://mixkit.co/free-stock-video/horse-in-a-stable-gazing-outside-100647/" target="_blank" rel="noopener noreferrer">Mixkit</a> (<a href="https://mixkit.co/license/" target="_blank" rel="noopener noreferrer">Free License</a>).</p>
+</footer>
+</div>
+<script>
+(() => {
+  const form = document.querySelector('#consult');
+  const question = document.querySelector('#question');
+  const submit = form.querySelector('button');
+  const horse = document.querySelector('#horse');
+  const reaction = document.querySelector('#reaction');
+  const portraits = {"nod":{"still":"{{WEBP_2}}","motion":"{{WEBP_3}}"},"side-eye":{"still":"{{WEBP_4}}","motion":"{{WEBP_5}}"},"stare":{"still":"{{WEBP_6}}","motion":"{{WEBP_7}}"},"look-away":{"still":"{{WEBP_8}}","motion":"{{WEBP_9}}"}};
+  const choices = [
+    { mood: 'nod', answer: 'Yes.' },
+    { mood: 'nod', answer: 'Definitely.' },
+    { mood: 'nod', answer: 'Most likely.' },
+    { mood: 'side-eye', answer: 'Neigh.' },
+    { mood: 'side-eye', answer: 'Probably not.' },
+    { mood: 'side-eye', answer: 'Very unlikely.' },
+    { mood: 'stare', answer: 'Maybe.' },
+    { mood: 'stare', answer: 'Too soon to tell.' },
+    { mood: 'stare', answer: 'I’m not sure.' },
+    { mood: 'look-away', answer: 'Ask again later.' },
+    { mood: 'look-away', answer: 'Ask a different question.' },
+    { mood: 'look-away', answer: 'No answer.' },
+  ];
+  const poses = {"nod": "nods", "side-eye": "glances sideways", "stare": "stares", "look-away": "looks away"};
+  let previousMood = null;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const syncSubmit = () => { submit.disabled = question.value.trim() === ''; };
+  question.addEventListener('input', syncSubmit);
+  window.addEventListener('pageshow', syncSubmit);
+  document.querySelectorAll('.example').forEach(button => {
+    button.addEventListener('click', () => {
+      question.value = button.dataset.question;
+      syncSubmit();
+      question.focus();
+    });
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const text = question.value.trim();
+    if (!text) return;
+    const eligible = choices.filter(choice => choice.mood !== previousMood);
+    const result = eligible[Math.floor(Math.random() * eligible.length)];
+    previousMood = result.mood;
+    reaction.classList.remove('pop');
+    reaction.getBoundingClientRect();
+    horse.dataset.mood = result.mood;
+    horse.alt = `Horse: ${poses[result.mood]}`;
+    horse.src = portraits[result.mood][reducedMotion.matches ? 'still' : 'motion'];
+    reaction.textContent = result.answer;
+    reaction.classList.add('pop');
+  });
+  syncSubmit();
+})();
+</script>
+</body>
+</html>
